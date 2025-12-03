@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShaikhunaGift - Fundraising Campaign</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body {font-family: Arial, sans-serif; margin: 0; background: #f7f7f7;}
+    header {background: #008cff; padding: 20px; text-align: center; color: white;}
+    .container {padding: 20px; max-width: 600px; margin: auto;}
+    .card {background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc;}
+    .progress-container {background: #ddd; border-radius: 20px; height: 20px; margin: 15px 0;}
+    .progress-bar {height: 20px; background: #00b341; width: 0%; border-radius: 20px;}
+    button {background: #008cff; color: white; padding: 12px 20px; border: none; 
+        border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%;}
+    button:hover {background: #006fd4;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>ShaikhunaGift</h1>
+    <p>Let’s Reach ₹15,00,000 Together</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Campaign Progress</h2>
+
+        <p><strong>Goal:</strong> ₹15,00,000</p>
+        <p><strong>Collected:</strong> ₹<span id="collected">0</span></p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+
+        <button onclick="donate()">Donate Now</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h2>About the Campaign</h2>
+        <p>This fundraising campaign aims to collect ₹15 Lakhs. Your contribution will support the cause and help us achieve the goal.</p>
+    </div>
+</div>
+
+<script>
+// --- Editable Collected Amount (change manually anytime) ---
+let collectedAmount = 0;  // <-- CHANGE THIS VALUE ANYTIME
+
+document.getElementById("collected").innerText = collectedAmount;
+
+let progress = (collectedAmount / 1500000) * 100;
+document.getElementById("bar").style.width = progress + "%";
+
+function donate() {
+    window.location.href = "https://razorpay.com/payment-link/"; // Replace with your real link
+}
+</script>
+
+</body>
